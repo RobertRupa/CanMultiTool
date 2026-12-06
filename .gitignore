@@ -1,0 +1,27 @@
+# ESP-IDF and local build artifacts
+build/
+build-*/
+managed_components/
+sdkconfig
+sdkconfig.old
+*.elf
+*.map
+*.bin
+*.hex
+*.log
+# Keep sdkconfig.defaults and dependency locks versioned.
+# Host/Web tooling
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+# Local/private artifacts
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+captures/
+sessions/
+.DS_Store
