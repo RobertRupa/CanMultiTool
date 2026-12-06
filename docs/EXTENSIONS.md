@@ -1,0 +1,17 @@
+# Extension platform
+Status: proposed, not implemented. CanMultiTool remains fully functional without extensions. Applications and vendor packs install from SD or authenticated device-hosted WebGUI, without firmware recompilation. Initial runtime QuickJS-NG; IScriptRuntime permits future Lua/MicroQuickJS/WAMR alternatives after measurement. Native C++ remains statically linked; no arbitrary dynamic binaries.
+
+## Architecture and lifecycle
+AppManager: discovered -> validated -> installed -> granted -> running -> stopping -> stopped/error; failures release subscriptions, timers, storage handles, view models and leases. PackageManager: inspect, validate, stage, trust/grant review, activate atomically, rollback to last good version. Keep metadata in bounded index, private data separate from immutable package files. Explicit autostart opt-in for trusted apps, default false; boot failure disables extension after repeated faults. Core capture starts independent of app manager. App runtime worker receives bounded event snapshots; backpressure drops app events only, reported per app. No ISR, LVGL direct access or capture locks.
+
+## Package layout
+/sdcard/CanMultiTool/{apps,vendors,plugins,workflows,dashboards,databases,sessions,appdata,packages}. Package root manifest.json, entry JS or declarative payload, assets/, localization/, tests/, optional signature. Manifest: id, kind, name, version, sdk_version/range, runtime, entry, permissions, resources, dependencies, hashes, signer, autostart. Safe normalized relative paths only. Validate archive entry counts/size/decompressed size, signature and dependency compatibility. No secrets in manifests. Signed packages from trusted signers; unsigned development packages only explicitly enabled in offline test mode. No automatic download/run of external scripts.
+
+## Resource boundaries
+Separate JSRuntime per app or measured equivalent; memory/stack limit, JS interrupt deadline, bounded jobs/timers, event queue, native call budget, private file quota. Start with one foreground app plus bounded background jobs, measure before increasing. Example quota 2 MiB heap and 10 ms per callback (initial targets, not validated). Native callbacks must be nonblocking or cancellable; runtime interruption alone cannot stop a blocking C++ call. UI via validated models. Never expose raw pointer/register, arbitrary hardware TX, firmware/eFuse, unrestricted filesystem/network. QuickJS is not a strong hardware sandbox; execute trusted reviewed code only. Escalations require explicit local approval, permission grants versioned and revocable.
+
+## App Manager / developer UX
+LCD and WebGUI manage apps, packs, scripts, dashboards, workflows, permissions, logs, status and resource counters. Web editor with SDK completion, test console and virtual CAN replay; console runs same permissions/quotas, no unrestricted shell. Install/update/remove, start/stop, crash status, autostart, rollback. Package private storage preserved on update and explicitly deleted on uninstall if requested. SDK docs and examples under sdk/. Runtime errors and resource exhaustion must not interrupt CAN/SD/SavvyCAN.
+
+## Acceptance
+Invalid manifests/paths/signatures rejected, install/rollback recovery, permission denial, infinite loop timeout, memory/flood tests, cleanup on stop, controlled UI updates, virtual-only test execution, simultaneous capture + SD + Wi-Fi + SavvyCAN load measured with extension enabled. See SCRIPT_SDK and VEHICLE_PACKS.

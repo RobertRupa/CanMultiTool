@@ -29,3 +29,16 @@ Repository-local agent skills use .agents/skills/<name>/SKILL.md. Read applicabl
 | [verification-memory](.agents/skills/verification-memory/SKILL.md) | testing, release, knowledge updates |
 
 Definition of done: requirements traced, tests executed where possible, failure modes exercised, documentation and evidence updated; otherwise report incomplete acceptance.
+
+## Extension platform rules
+Read EXTENSIONS, SCRIPT_SDK, VEHICLE_PACKS, ADVANCED_ANALYSIS before extension changes. Respect owner-approved CAN0 GPIO26/27 on modified hardware only; never initialize UART1 or RS485 there. Treat scripts as trusted/reviewed extensions, not sandboxed arbitrary native code; enforce permission scopes, budgets, cancellation, lifecycle cleanup and no direct physical CAN TX, protected GPIO or unrestricted filesystem/network. Keep virtual replay strictly separate. New vendor packs require provenance, licensing and fixtures, no inferred vehicle identity presented as confirmed. No new firmware acceptance is implied by manifest or example.
+
+| Skill | When |
+|---|---|
+| [script-runtime](.agents/skills/script-runtime/SKILL.md) | QuickJS integration and limits |
+| [vehicle-pack-development](.agents/skills/vehicle-pack-development/SKILL.md) | vendor packages and fingerprints |
+| [diagnostic-protocols](.agents/skills/diagnostic-protocols/SKILL.md) | diagnostic decoders/metadata/workflows |
+| [signal-analysis](.agents/skills/signal-analysis/SKILL.md) | profiles, flight recorder and correlations |
+| [dashboard-development](.agents/skills/dashboard-development/SKILL.md) | declarative LVGL/web views |
+| [sdk-development](.agents/skills/sdk-development/SKILL.md) | typed native bindings and versioning |
+| [package-management](.agents/skills/package-management/SKILL.md) | import, trust, permissions, rollback |

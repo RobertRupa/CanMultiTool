@@ -11,3 +11,6 @@ Hosted directly on ESP32-P4 via ESP HTTP(S) server, assets built offline and emb
 
 ## Performance
 Render updates batched; LVGL task owns widgets; double RGB565 framebuffer target 1,536,000 bytes plus overhead; validate DMA/cache constraints. Stats 5–10 Hz, display target 30 FPS or better under measured load, prioritize capture and SD. Web and LVGL read immutable snapshots, not lock the RX path. Test screen clipping and large fonts, touch accuracy and accessibility.
+
+## Extension screens
+App Manager (installed/running, permissions, quotas, errors, install/update/remove), Vehicle Pack browser and fingerprint candidates with confidence/evidence, dashboard designer, workflow runner with cancellation, trigger/flight-recorder config, event timeline, virtual playback controls, differential analysis, DBC editor and report viewer. WebGUI includes an authenticated JS editor/console, SDK docs, package upload and preview; no unrestricted native shell. Shared declarative widgets: label, gauge, indicator, progress, plot, table, hex/bit view, graph and validated forms. Render through native view models; scripts cannot manipulate LVGL objects from worker tasks. Virtual vs live source always visible.

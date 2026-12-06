@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "board": "JC4880P443C_I_W",
+  "profile": "owner_modified_rs485_disconnected",
+  "status": "owner_approved_not_hardware_tested",
+  "target": "esp32p4",
+  "radio": "esp32c6",
+  "requires_explicit_profile_selection": true,
+  "peripherals": {
+    "can0": {
+      "controller": 0,
+      "driver": "twai",
+      "transceiver": "M5Stack U085 CA-IS3050G",
+      "tx_gpio": 26,
+      "rx_gpio": 27,
+      "default_mode": "listen_only",
+      "supply_v": 5,
+      "enabled": true
+    },
+    "can1": {
+      "controller": 1,
+      "tx_gpio": null,
+      "rx_gpio": null,
+      "enabled": false
+    },
+    "can2": {
+      "controller": 2,
+      "tx_gpio": null,
+      "rx_gpio": null,
+      "enabled": false
+    },
+    "uart1": {
+      "enabled": false,
+      "reason": "GPIO26/27 reserved for CAN0"
+    },
+    "rs485": {
+      "enabled": false,
+      "reason": "Physically disconnected per owner; backend retained for alternate boards"
+    },
+    "camera": {
+      "enabled": false
+    },
+    "display": {
+      "driver": "st7701s",
+      "width": 480,
+      "height": 800,
+      "rotation": 90,
+      "reset_gpio": 5,
+      "backlight_gpio": 23
+    },
+    "touch": {
+      "driver": "gt911",
+      "sda_gpio": 7,
+      "scl_gpio": 8,
+      "address": 93
+    },
+    "sdcard": {
+      "clk_gpio": 43,
+      "cmd_gpio": 44,
+      "data_gpio": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "slot": "verify actual assignment"
+    },
+    "hosted_radio": {
+      "clk_gpio": 18,
+      "cmd_gpio": 19,
+      "data_gpio": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "reset_gpio": 54,
+      "slot": "verify actual assignment"
+    },
+    "uart0": {
+      "tx_gpio": 37,
+      "rx_gpio": 38
+    }
+  },
+  "evidence": {
+    "can": "Owner 2026-12-06; official M5Stack pin map; bench verification pending",
+    "sd_wifi": "Owner confirms simultaneous operation; load test pending",
+    "other": "Multi-HUB historical references; verify matching board"
+  }
+}

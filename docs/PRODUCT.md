@@ -1,12 +1,12 @@
 # Product requirements
 
 ## Purpose
-CanMultiTool is a standalone, local-first diagnostic workstation for authorized automotive and industrial CAN networks. It must remain useful without a PC, Internet or radio connection. SavvyCAN is an optional interoperable desktop client, not the product UI or backend. First hardware is JC4880P443C_I_W plus IS3050G-family transceiver.
+CanMultiTool is a standalone, local-first diagnostic workstation for authorized automotive and industrial CAN networks. It must remain useful without a PC, Internet or radio connection. SavvyCAN is an optional interoperable desktop client, not the product UI or backend. First hardware is owner-modified JC4880P443C_I_W plus M5Stack Unit CAN U085, TWAI TX26/RX27; physically disconnected RS485 and UART1 unavailable in this profile.
 
 ## Functional requirements
 | ID | Priority | Requirement / acceptance |
 |---|---|---|
-| HW-01 | P0 | BSP for all available board peripherals except camera; capability registry exposes actual state and failure reason. |
+| HW-01 | P0 | BSP for all board peripherals except camera; capability registry exposes actual state and failure reason. RS485 backend retained for alternative hardware; disabled on current physically disconnected RS485 profile. |
 | HW-02 | P0 | Preserve concurrent SD and Wi-Fi (owner-confirmed); reproduce with load and measure drops. |
 | CAN-01 | P0 | Capture Classic CAN 11/29-bit data and RTR frames with channel, monotonic timestamp, flags, DLC and payload. |
 | CAN-02 | P0 | Passive bitrate scan, manual timing override, frames/s, observed errors, bus status and estimated utilization. No traffic is unknown, not proof of no nodes. |
@@ -35,3 +35,19 @@ Camera/CSI, automatic vehicle control, unauthorized access, arbitrary replay/inj
 
 ## Priorities
 P0 foundational MVP; P1 analysis and complete connectivity/diagnostics; P2 expansion. All listed P0/P1 requirements are product scope, not implemented status.
+
+## Extension and advanced analysis requirements
+| ID | Priority | Requirement / acceptance |
+|---|---|---|
+| APP-01 | P1 | Install, inspect, launch, stop, update and remove versioned JavaScript apps from SD or authenticated WebGUI; no firmware rebuild. |
+| APP-02 | P1 | QuickJS-NG runtime behind IScriptRuntime, quota/interrupt/lifecycle controls, permission-gated native bindings; capture unaffected by script failure or slow subscribers. |
+| SDK-01 | P1 | Versioned JavaScript SDK, TypeScript declarations, examples, compatibility policy, developer console in isolated test context. |
+| PACK-01 | P1 | Versioned vehicle/vendor/platform packages with offline definitions, DBC, diagnostic metadata, scripts, dashboards, workflows and evidence; manual selection and passive fingerprint suggestions. |
+| DASH-01 | P1 | Declarative dashboard schema rendered by LVGL and embedded WebGUI, live and recorded signal sources. |
+| WF-01 | P1 | Bounded declarative diagnostic workflows, condition/timeouts, read-only authorized service calls, results and cancellation. |
+| APP-03 | P1 | Authenticated package import, validation, hashes/signatures, staged activation/rollback, grant review and app-private data. |
+| ANA-06 | P1 | Differential analysis, signal discovery, event timeline, trigger engine and pre/post-event flight recorder with bounded storage. |
+| ANA-07 | P1 | Offline virtual CAN replay, report generator, DBC editor and cross-channel correlations. No route from virtual replay to physical TX. |
+| EXT-02 | P2 | SLCAN, read-only ELM327 compatibility, optional host-side ODX/PDX conversion and OTX subset, KCD/MDF4/DoIP feasibility. |
+
+See EXTENSIONS, SCRIPT_SDK, VEHICLE_PACKS and ADVANCED_ANALYSIS for contracts. All new features are planned.

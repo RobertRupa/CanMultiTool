@@ -13,3 +13,6 @@ Use requirements-driven incremental development, OOP and dependency inversion, M
 
 ## Quality gates
 Host tests, P4 build, C6 build, reproducible clean build, dependency/license audit, parser negative tests, throughput/drop metrics, SD+Wi-Fi soak, GUI usability, USB/TCP SavvyCAN actual interoperability, BLE coexistence, signed OTA recovery. 24 h test target at documented frame rates, report p95/p99 latency, queue watermark, heap/PSRAM trends, storage gaps and watchdog resets. Synthetic test fixtures labelled. Safe default even after corrupt config/restart.
+
+## Extension engineering gates
+Version package/schema/SDK separately from firmware; golden fixtures, compatibility matrix, deterministic virtual CAN source and mock native bindings for host tests. Test untrusted manifest inputs, SDK permission denial, quota exhaustion, cleanup, staged updates and UI parity. Benchmark capture while apps run; keep extension feature flag off until resource limits and failure isolation pass. Do not copy proprietary vendor diagnostics or unlicensed DBC data.

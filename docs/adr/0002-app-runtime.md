@@ -1,0 +1,6 @@
+# ADR 0002 — Modified board and extension platform
+Status: owner-approved direction / design untested, 2026-12-06.
+
+Use M5Stack Unit CAN U085 on native TWAI0 TX26/RX27. Owner reports RS485 physically disconnected; disable UART1 and RS485 on this explicit modified-board profile, keep alternate-profile backend. Supersedes earlier GPIO30/31 suggestion. Electrical acceptance pending.
+
+Adopt QuickJS-NG via official Espressif component, behind IScriptRuntime with versioned permission-gated SDK. Vehicle packs, declarative dashboards/workflows and apps are separately installable. Do not implement multiple runtimes initially. Alternatives: static firmware only (requires rebuild per vendor), native dynamic plugins (unsafe/complex), unrestricted scripts (resource and security risks). Consequence: runtime/package validation, SDK compatibility, resource isolation and test gates required. QuickJS is not a full sandbox; trusted reviewed scripts only. Virtual CAN never transmits physically. Preserve standalone, WebGUI, SavvyCAN and SD independence.
